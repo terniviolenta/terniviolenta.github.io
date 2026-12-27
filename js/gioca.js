@@ -27,7 +27,7 @@ function passa(){
   if(fila.length&&!gira){gira=true;requestAnimationFrame(()=>{gira=false;passa()})}}
 function premi(c,da){if(c==='Fuoco')c=0;let s=chi.get(c);if(!s)chi.set(c,s=new Set);if(!s.size){fila.push([c,true]);passa()}s.add(da)}
 function lascia(c,da){if(c==='Fuoco')c=0;const s=chi.get(c);if(!s||!s.delete(da)||s.size)return;fila.push([c,false]);passa()}
-function tutto(){fila.length=0;for(const[c,s]of chi){s.clear();manda(c,false)}}
+function tutto(){assi.clear();WASD.clear();fila.length=0;for(const[c,s]of chi){s.clear();manda(c,false)}}
 
 /* --- tastiera --- */
 const FRECCE={ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,ShiftLeft:0,ShiftRight:0,NumpadEnter:'Enter'};
@@ -35,11 +35,13 @@ const codice=e=>{if(e.code in FRECCE)return FRECCE[e.code];if(/^[a-z]$/i.test(e.
 const giu=new Map();
 addEventListener('keydown',e=>{if(e.isTrusted)tasto(e,true)},true);
 addEventListener('keyup',e=>{if(e.isTrusted)tasto(e,false)},true);
+const tasti4=()=>{let x=0,y=0;for(const c of giu.values())if(c in MF){x+=MF[c][0];y+=MF[c][1]}versi(x,y,.1,'tastiera')};
+const molla=k=>{const c=giu.get(k);giu.delete(k);if(c in MW){WASD.delete(c);guida()}else if(c in MF)tasti4();else lascia(c,'tastiera'+k)};
 function tasto(e,p){
-  if(!gm||e.metaKey||e.ctrlKey||e.altKey){if(!p&&giu.has(e.code)){lascia(giu.get(e.code),'tastiera'+e.code);giu.delete(e.code)}return}
+  if(!gm||e.metaKey||e.ctrlKey||e.altKey){if(!p&&giu.has(e.code))molla(e.code);return}
   if(p&&e.target.closest&&e.target.closest('button,a')&&['Enter','Space'].includes(e.code)&&e.target.matches(':focus-visible')&&!inGioco)return;
-  if(p){if(giu.has(e.code)){e.preventDefault();e.stopPropagation();return}const c=codice(e);if(c===null)return;giu.set(e.code,c);premi(c,'tastiera'+e.code)}
-  else{if(!giu.has(e.code))return;lascia(giu.get(e.code),'tastiera'+e.code);giu.delete(e.code)}
+  if(p){if(giu.has(e.code)){e.preventDefault();e.stopPropagation();return}const c=codice(e);if(c===null)return;giu.set(e.code,c);if(c in MW){WASD.add(c);guida()}else if(c in MF)tasti4();else premi(c,'tastiera'+e.code)}
+  else{if(!giu.has(e.code))return;molla(e.code)}
   e.preventDefault();e.stopPropagation();
 }
 let inGioco=true;                          // falso mentre si gira tra i pulsanti con Tab
@@ -56,16 +58,54 @@ for(const b of document.querySelectorAll('[data-c]')){const c=b.dataset.c;
   b.addEventListener('click',e=>{if(e.detail===0){premi(c,'clic');setTimeout(()=>lascia(c,'clic'),120)}});
 }
 $('#btast').onclick=()=>{t.hidden=!t.hidden;$('#btast').setAttribute('aria-expanded',String(!t.hidden))};
-/* la leva: otto direzioni, un dito solo */
-const leva=$('#leva'),pomo=$('#pomo');let dito=null;
-function versi(x,y,z,da){const d=Math.hypot(x,y),v=[false,false,false,false];if(d>z){const a=Math.atan2(y,x)/Math.PI*4;   // ottavi di giro
-    const o=(Math.round(a)+8)%8;v[3]=o===0||o===1||o===7;v[1]=o>=1&&o<=3;v[2]=o>=3&&o<=5;v[0]=o>=5}
-  DIR.forEach((c,i)=>v[i]?premi(c,da):lascia(c,da))}
-const frecce=[...leva.querySelectorAll('path')],freccia=(x,y)=>{const n=Math.hypot(x,y)<.22?-1:Math.round(Math.atan2(x,-y)/Math.PI*4+8)%8;frecce.forEach((p,i)=>p.classList.toggle('si',i===n))};
-const muovi=e=>{const r=leva.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y)/.6);versi(x,y,.22,'leva');freccia(x,y);pomo.style.transform=`translate(${x/m*110}%,${y/m*110}%)`};
+/* --- direzioni. Leva, controller e tastiera dicono solo dove si vuole andare; qui si decide che cosa premere --- */
+const leva=$('#leva'),pomo=$('#pomo'),assi=new Map(),WASD=new Set;let dito=null;
+const MW={KeyW:[0,-1],KeyS:[0,1],KeyA:[-1,0],KeyD:[1,0]},MF={4:[0,-1],5:[0,1],6:[-1,0],7:[1,0]};
+function versi(x,y,z,da){const d=Math.hypot(x,y);if(d>z)assi.set(da,[x/d,y/d]);else assi.delete(da);guida()}
+const ottavi=(x,y)=>{const v=[false,false,false,false];if(x||y){const o=(Math.round(Math.atan2(y,x)/Math.PI*4)+8)%8;v[3]=o===0||o===1||o===7;v[1]=o>=1&&o<=3;v[2]=o>=3&&o<=5;v[0]=o>=5}return v};
+/* La guida facile guarda nella memoria del C64 dove punta il muso dell'auto e preme lei acceleratore, freno e volante.
+   MEMORIA la scrive tools/pagina.js: due pezzi del motore da riconoscere e l'indirizzo di due variabili */
+let base=-1,cercata=0,facile=matchMedia('(pointer:coarse)').matches;try{const f=localStorage.getItem('guida');if(f)facile=f==='facile'}catch(_){}
+const heap=()=>(EJS_emulator.Module||gm.Module).HEAPU8,R=a=>heap()[base+a];
+function trova(){
+  if(!MEMORIA||performance.now()<cercata)return;cercata=performance.now()+1500;
+  const H=heap(),U=new Uint32Array(H.buffer,0,H.length>>2),b=s=>s.match(/../g).map(q=>parseInt(q,16)),[a1,f1]=[MEMORIA.a,b(MEMORIA.fa)],[a2,f2]=[MEMORIA.b,b(MEMORIA.fb)],k=(f1[0]|f1[1]<<8|f1[2]<<16|f1[3]<<24)>>>0;
+  for(let i=U.indexOf(k);i>=0;i=U.indexOf(k,i+1)){const z=i*4-a1;if(z>=0&&f1.every((v,n)=>H[z+a1+n]===v)&&f2.every((v,n)=>H[z+a2+n]===v)){base=z;return}}}
+// si guida davvero? non in pausa, nei dialoghi, sulla mappa, nei menu
+const alvolante=()=>{if(!gm||!facile)return false;if(base<0)trova();return base>=0&&R(0x480)===1&&!R(0x45)&&!R(0x95)&&!R(MEMORIA.chiede)&&!R(MEMORIA.inov)};
+const auto={sterza:false,retro:0,ferma:0,px:0,py:0};
+function autista(x,y){
+  const f=gm.getFrameNum(),v=[false,false,false,false];
+  if(!x&&!y){auto.sterza=false;auto.retro=0;auto.ferma=f;return v}
+  const vel=R(0x4a0)<<24>>24,muso=R(0x490),meta=Math.atan2(x,-y)/Math.PI*32,d=((meta-muso)%64+96)%64-32,ad=Math.abs(d);
+  // fermo contro qualcosa: un pezzetto in retromarcia, sterzando dalla parte giusta
+  const px=(R(0x400)|R(0x410)<<8)/16,py=(R(0x420)|R(0x430)<<8)/16;
+  if(Math.hypot(px-auto.px,py-auto.py)>3||f<auto.ferma){auto.px=px;auto.py=py;auto.ferma=f}
+  if(!auto.retro&&f-auto.ferma>32){auto.retro=f+34}
+  if(auto.retro&&(f>auto.retro||f<auto.retro-40)){auto.retro=0;auto.ferma=f}
+  if(auto.sterza?ad<1.5:ad>=4)auto.sterza=!auto.sterza;
+  if(auto.sterza){const destra=(d>0)!==(vel<0);v[destra?3:2]=true}
+  if(auto.retro)v[1]=true;
+  else if(ad>18){if(vel>36)v[1]=true;else if(vel<24)v[0]=true}      // inversione: piano, che gira stretto
+  else if(ad>9){if(vel<66)v[0]=true}
+  else v[0]=true;
+  return v}
+const frecce=[...leva.querySelectorAll('path')];
+function guida(){
+  let x=0,y=0;for(const v of assi.values()){x+=v[0];y+=v[1]}
+  frecce.forEach((p,i)=>p.classList.toggle('si',assi.has('leva')&&ottavi(...assi.get('leva'))[[0,3,1,2][i]]));
+  if(!gm)return;const io=alvolante();
+  if(io)for(const c of WASD){x+=MW[c][0];y+=MW[c][1]}
+  for(const c in MW)WASD.has(c)&&!io?premi(c,'wasd'):lascia(c,'wasd');      // a piedi e nella password sono lettere
+  const v=io?autista(x,y):ottavi(x,y);DIR.forEach((c,i)=>v[i]?premi(c,'guida'):lascia(c,'guida'))}
+const sempre=()=>{guida();requestAnimationFrame(sempre)};
+const segnaguida=()=>{const b=$('#bguida');b.textContent='Guida: '+(facile?'facile':'classica');b.setAttribute('aria-pressed',String(facile))};segnaguida();
+$('#bguida').onclick=()=>{facile=!facile;try{localStorage.setItem('guida',facile?'facile':'classica')}catch(_){}segnaguida();avviso(facile?'Guida facile: punta dove vuoi andare':'Guida classica: su accelera, i lati sterzano')};
+// lo schermo girato di un quarto gira anche il dito
+const muovi=e=>{const r=leva.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;if(box.classList.contains('ruota'))[x,y]=[y,-x];const m=Math.max(1,Math.hypot(x,y)/.6);versi(x,y,.22,'leva');pomo.style.transform=`translate(${x/m*110}%,${y/m*110}%)`};
 leva.addEventListener('pointerdown',e=>{e.preventDefault();if(dito!==null)return;dito=e.pointerId;try{leva.setPointerCapture(dito)}catch(_){}muovi(e)});
 leva.addEventListener('pointermove',e=>{if(e.pointerId===dito)muovi(e)});
-for(const n of['pointerup','pointercancel','lostpointercapture'])leva.addEventListener(n,e=>{if(e.pointerId!==dito)return;dito=null;versi(0,0,1,'leva');freccia(0,0);pomo.style.transform=''});
+for(const n of['pointerup','pointercancel','lostpointercapture'])leva.addEventListener(n,e=>{if(e.pointerId!==dito)return;dito=null;versi(0,0,1,'leva');pomo.style.transform=''});
 leva.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* --- controller --- */
@@ -85,11 +125,23 @@ $('#bsalva').onclick=async()=>{if(!gm)return;try{sospendi();const s=gm.getState(
 $('#bcarica').onclick=async()=>{if(!gm)return;try{const p=await op('readonly',o=>o.get('rapida'));if(!p)return avviso('Non c\'è ancora nessuna partita salvata');if(p.v!==VERSIONE)return avviso('Il gioco è stato aggiornato: riparti con la password');sospendi();gm.loadState(p.s);avviso('Si riparte da dove avevi salvato')}catch(e){console.error(e);avviso('Non riesco a riprendere la partita')}};
 $('#briavvia').onclick=()=>{if(gm&&confirm('Ricominciare dall\'inizio? Quello che non hai salvato va perso.')){sospendi();gm.restart()}};
 $('#baudio').onclick=()=>{muto=!muto;if(gm)EJS_emulator.setVolume(muto?0:.8);$('#baudio').textContent=muto?'Audio: no':'Audio: sì'};
-$('#bpieno').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();if(box.classList.contains('pieno'))return box.classList.remove('pieno');box.classList.add('pieno');$('#bpieno').textContent='Esci';const f=box.requestFullscreen||box.webkitRequestFullscreen;if(f)Promise.resolve(f.call(box)).catch(()=>{})};
-// dove il browser non concede lo schermo intero vero, la pagina ingrandita si chiude con Esc
-addEventListener('keydown',e=>{if(e.code==='Escape'&&!document.fullscreenElement&&!document.webkitFullscreenElement)box.classList.remove('pieno')},true);
-for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{const p=!!(document.fullscreenElement||document.webkitFullscreenElement);box.classList.toggle('pieno',p);$('#bpieno').textContent=p?'Esci':'Schermo intero'});
-new MutationObserver(()=>{if(!box.classList.contains('pieno'))$('#bpieno').textContent='Schermo intero';dispatchEvent(new Event('resize'))}).observe(box,{attributes:true,attributeFilter:['class']});
+/* --- schermo intero: quello vero dove il browser lo concede, altrimenti la pagina ingrandita (iPhone) --- */
+const tocco=matchMedia('(pointer:coarse)'),vero=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function misura(){
+  const p=box.classList.contains('pieno');box.classList.toggle('ruota',p&&tocco.matches&&innerHeight>innerWidth);
+  $('#bpieno').textContent=p?'Esci':'Schermo intero';if(!p){box.classList.remove('altro');$('#baltro').setAttribute('aria-expanded','false')}
+  // girata, la tela darebbe all'emulatore altezza al posto di larghezza
+  const c=game.querySelector('canvas');if(c&&!c.dritta){c.dritta=true;c.getBoundingClientRect=()=>{const r=Element.prototype.getBoundingClientRect.call(c);return box.classList.contains('ruota')?new DOMRect(r.x,r.y,r.height,r.width):r}}}
+const grande=si=>{if(box.classList.contains('pieno')===si)return;box.classList.toggle('pieno',si);sospendi();misura();dispatchEvent(new Event('resize'))};
+const esci=()=>{if(vero())(document.exitFullscreen||document.webkitExitFullscreen).call(document);grande(false)};
+$('#besci').onclick=esci;
+$('#bpieno').onclick=()=>{if(box.classList.contains('pieno'))return esci();grande(true);const f=box.requestFullscreen||box.webkitRequestFullscreen;
+  if(f)Promise.resolve(f.call(box,{navigationUI:'hide'})).then(()=>tocco.matches&&screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{});
+  if(tocco.matches&&innerHeight>innerWidth)avviso('Gira il telefono in orizzontale')};
+$('#baltro').onclick=()=>$('#baltro').setAttribute('aria-expanded',String(box.classList.toggle('altro')));
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!vero())grande(false)},true);
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>grande(!!vero()));
+let girando=false;for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(girando)return;girando=true;misura();setTimeout(()=>{girando=false;misura()},200)});
 
 /* --- avvio --- */
 const spento=v=>{for(const i of['#bsalva','#bcarica','#briavvia'])$(i).disabled=v};spento(true);
@@ -105,7 +157,7 @@ $('#via').onclick=()=>{
 const errore=()=>{$('#stato').textContent='Qui l\'emulatore non parte. Aggiorna il browser oppure scarica il gioco dalla presentazione.'};
 async function partito(){
   gm=EJS_emulator.gameManager;EJS_emulator.changeSettingOption('keyboardInput','enabled');gm.setKeyboardEnabled(true);
-  $('#avvio').hidden=true;spento(false);if(muto)EJS_emulator.setVolume(0);controller();
+  $('#avvio').hidden=true;spento(false);if(muto)EJS_emulator.setVolume(0);controller();sempre();misura();
   // se il dispositivo non regge i 50 quadri al secondo, si alleggerisce il suono
   await attendi(4000);let lente=0;
   for(;;){if(!document.hidden){const a=gm.getFrameNum(),t0=performance.now();await attendi(3000);const q=(gm.getFrameNum()-a)/(performance.now()-t0)*1000;window.QUADRI=q;
