@@ -31,7 +31,11 @@ function tutto(){assi.clear();WASD.clear();fila.length=0;for(const[c,s]of chi){s
 
 /* --- tastiera --- */
 const FRECCE={ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,ShiftLeft:0,ShiftRight:0,NumpadEnter:'Enter'};
-const codice=e=>{if(e.code in FRECCE)return FRECCE[e.code];if(/^[a-z]$/i.test(e.key))return'Key'+e.key.toUpperCase();return KC[e.code]?e.code:null};
+/* La Z spara: e' piu' comoda di Invio. Resta una lettera dove serve: nella schermata della password, mentre si sceglie un tasto nuovo
+   nel menu e se nel gioco la Z e' stata data a un altro comando */
+const zeta=()=>{if(base<0)trova();if(base<0)return 0;const H=heap(),scritto=(o,...p)=>p.every((c,i)=>H[base+0xc000+o+i]===c);   // PASSWORD in cima, PREMI TASTO in una riga del menu
+  return scritto(96,16,1,19,19,23,15,18,4)||Array.from({length:18},(_,r)=>r*40+265).some(o=>scritto(o,16,18,5,13,9))||H.subarray(base+MEMORIA.kmap,base+MEMORIA.kmap+MEMORIA.n).includes(12)?'KeyZ':0};
+const codice=e=>{if(e.code in FRECCE)return FRECCE[e.code];if(/^[a-z]$/i.test(e.key)){const c='Key'+e.key.toUpperCase();return c==='KeyZ'?zeta():c}return KC[e.code]?e.code:null};
 const giu=new Map();
 addEventListener('keydown',e=>{if(e.isTrusted)tasto(e,true)},true);
 addEventListener('keyup',e=>{if(e.isTrusted)tasto(e,false)},true);
