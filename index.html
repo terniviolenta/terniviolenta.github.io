@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Terni Violenta</title>
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Terni Violenta, gioco d'azione gratuito per Commodore 64 ambientato a Terni. Giocalo subito nel browser o scaricalo per C64 vero, C64 Ultimate ed emulatore. Vietato ai minori di 18 anni.">
+<meta property="og:title" content="Terni Violenta"><meta property="og:description" content="Un gioco d'azione per Commodore 64 ambientato a Terni."><meta property="og:image" content="https://terniviolenta.github.io/img/copertina.jpg">
+<style>
+:root{color-scheme:dark;--notte:#1b0f33;--viola:#4a2478;--rosso:#c8202f;--verde:#1f9a43;--oro:#ffd35c;--carta:#fff9ea;--ink:#1c1626;--tit:"Avenir Next Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--notte);color:#fff;font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}a{color:inherit}h1,h2,h3{font-family:var(--tit);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:25px}p{margin:.6em 0;max-width:68ch}
+.b{padding:clamp(40px,6vw,84px) max(5vw,18px)}.w{max-width:1200px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:#120926;border-bottom:4px solid var(--rosso);box-shadow:0 4px 0 var(--verde)}
+nav div{display:flex;gap:4px;overflow-x:auto;max-width:1200px;margin:auto;padding:0 max(2vw,8px)}nav a{flex:none;padding:12px;text-decoration:none;font-weight:600;font-size:15px}nav a:hover{color:var(--oro)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#35185f,#a63b8c 42%,#f2703f 72%,#ffc14f);padding:clamp(28px,4vw,56px) max(5vw,18px) clamp(110px,15vw,190px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;position:relative;z-index:2}
+.hero h1 img{width:100%}.hero p{font-size:clamp(19px,2.1vw,24px);line-height:1.4;font-weight:600;color:#fff;text-shadow:0 2px 0 #35185f}
+.cop{border-radius:6px;box-shadow:14px 16px 0 rgba(27,15,51,.55);transform:rotate(2deg);width:min(100%,430px);margin:auto}
+.sky{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,19vw,260px);z-index:1}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border-radius:5px;font-weight:700;text-decoration:none;background:var(--rosso);color:#fff;box-shadow:0 5px 0 #6d0d18;margin:6px 10px 10px 0}
+.bt.v{background:#14713a;box-shadow:0 5px 0 #0a3e1f}.bt:hover{transform:translateY(2px)}:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.carta{background:var(--carta);color:var(--ink)}.carta h2{color:#a5121f}.carta a{color:#0f6a35;font-weight:600}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}figure{margin:0}.gal img{width:100%;image-rendering:pixelated;border:6px solid #07050c;border-radius:10px;background:#000}figcaption{font-size:15px;padding-top:6px;color:#e2d7f4}
+.arco{height:24px;background:linear-gradient(#c8202f 0 5px,transparent 5px 6px,#ff8a1f 6px 11px,transparent 11px 12px,#ffd35c 12px 17px,transparent 17px 18px,#1f9a43 18px 24px)}
+.vivo{background:#0d0619}.vivo .w{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.tv{background:linear-gradient(#d8cdb4,#b9ad92);border-radius:26px 26px 18px 18px;padding:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0;box-shadow:0 12px 0 #7d735d,0 34px 50px rgba(0,0,0,.6)}
+.tv div{position:relative;background:#000;border-radius:18px/22px;overflow:hidden;border:clamp(8px,1.2vw,16px) solid #17131c}.tv video{display:block;width:100%;height:auto;aspect-ratio:8/5;image-rendering:pixelated}
+.tv div::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.17) 2px 3px),radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.42))}
+.tv p{display:flex;align-items:center;justify-content:space-between;margin:0;max-width:none;padding:9px 6px 11px;color:#3a3325;font:700 15px/1.2 var(--tit)}.tv i{width:11px;height:11px;border-radius:50%;background:#e0202f;box-shadow:0 0 9px #ff5a5a}
+.vivo h2{font-size:clamp(40px,5.4vw,68px)}.vivo .bt{font-size:21px;min-height:60px;padding:12px 30px}
+.eroe{background:linear-gradient(100deg,#35185f,#a63b8c 60%,#f2703f)}.eroe .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:center}.eroe img{border:6px solid #0b0710;border-radius:4px;box-shadow:12px 14px 0 rgba(27,15,51,.5);width:min(100%,420px);margin:auto}.eroe p{font-size:19px}.eroe h2{color:var(--oro)}
+.volti figure{transition:transform .18s}.volti figure:hover{transform:translateY(-6px) rotate(-1deg)}.volti b{font:800 19px/1.2 var(--tit);color:#a5121f}
+.volti{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}.volti img{border:3px solid #0b0710;border-radius:3px;aspect-ratio:3/4;object-fit:cover;width:100%}.volti figcaption{color:var(--ink);line-height:1.3}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 0;padding:0;list-style:none}.num b{display:block;font:800 clamp(38px,6vw,68px)/1 var(--tit);color:var(--oro)}
+.mac{background:var(--viola)}.passi{margin-top:36px;display:grid;gap:36px}.passi article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(16px,4vw,48px);border-top:2px solid #8b63bd;padding-top:22px}
+.passi h3{font-size:34px;color:var(--oro)}.passi h4{font-size:19px;margin:22px 0 6px}.passi h4:first-child{margin-top:0}ol,ul.l{padding-left:1.3em;margin:.4em 0}li{margin:.35em 0}
+code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}pre{background:#120926;color:#fff;padding:14px 16px;border-radius:5px;overflow-x:auto}
+.nota{background:var(--oro);color:var(--ink);padding:18px 22px;border-radius:5px;margin-top:28px}.nota p{margin:0;max-width:80ch}.nota a{color:#7a0d18}
+.tab{overflow-x:auto;margin-top:22px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #d9ccb0;vertical-align:top}th{color:#14713a}td:first-child{font-weight:700}
+kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;color:#fff;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.eta{display:flex;gap:14px;align-items:center;margin-top:18px;font-weight:600}.eta b,.bol{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--rosso);color:#fff;font:800 24px/1 var(--tit);box-shadow:inset 0 0 0 3px var(--rosso),inset 0 0 0 5px #fff}.hero .eta span{font-size:16px;line-height:1.35;text-shadow:0 2px 0 #35185f}.vie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}.vie a{background:#fff;border:2px solid #d9ccb0;border-radius:6px;padding:16px;text-decoration:none;color:var(--ink);font-weight:400}.vie a:hover{border-color:var(--rosso)}.vie b{display:block;font:800 23px/1.1 var(--tit);color:#a5121f;margin-bottom:6px}.file td code{white-space:nowrap}.file th{color:var(--oro)}.file td,.file th{border-color:#5a4487}.mac .tab td{border-color:#8b63bd}footer{background:#0d0619}footer h3{margin-top:26px;color:var(--oro)}footer p,footer li{font-size:16px;color:#e9e1f5}
+@media(max-width:860px){.vivo .w,.eroe .w,.hero .w,.due,.passi article{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.volti{grid-template-columns:repeat(3,minmax(0,1fr))}.cop{width:min(78%,360px)}.vie{grid-template-columns:repeat(2,minmax(0,1fr))}.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:16px}.gal,.vie{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid #d9ccb0}td{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:#14713a}td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.volti figure{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni"><div><a href="gioca.html">Gioca online</a><a href="#gioco">Il gioco</a><a href="#modi">Come giocare</a><a href="#scarica">Scarica</a><a href="#comandi">Comandi</a><a href="#bug">Problemi e bug</a><a href="#avvertenze">Avvertenze</a></div></nav>
+
+<header class="hero"><div class="w"><div>
+<h1><img src="img/titolo.svg" alt="Terni Violenta" width="490" height="188"></h1>
+<p>Due notti fa hai rubato tre cornetti. I quarantamila euro spariti dalla cassaforte, però, non li hai presi tu. Vallo a spiegare a mezza Terni.</p>
+<a class="bt" href="gioca.html">Gioca online</a><a class="bt v" href="#modi">Tutti i modi per giocare</a>
+<div class="eta"><b>18+</b><span>Vietato ai minori di 18 anni. Gioco ironico e di fantasia: violenza a fumetti e parolacce.</span></div>
+</div><img class="cop" src="img/copertina.jpg" alt="La copertina: Loris in giacca bianca al centro, attorno i personaggi e i luoghi di Terni" width="1062" height="1500"></div>
+<svg class="sky" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q180 70 380 130T760 110T1130 130T1600 90V260H0Z" fill="#8c3f6d"/><path d="M0 190Q240 120 520 175T1040 160T1600 150V260H0Z" fill="#5c2a63"/>
+<g fill="#2c1748"><path d="M168 245L182 40H202L216 245ZM238 245L250 70H268L280 245ZM60 170h90v90H60ZM290 185h120v75H290ZM440 165h70v95h-70ZM530 195h130v65H530ZM880 180h110v80H880ZM1010 160h60v100h-60ZM1010 160L1040 126L1070 160ZM1100 195h150v65h-150ZM1280 170h90v90h-90ZM1390 190h140v70h-140Z"/><path d="M748 230L757 170L761 170L767 116L771 116L776 66L780 66L784 8L788 66L792 66L797 116L801 116L807 170L811 170L820 230Z"/></g>
+<path d="M181 58h22l2 24h-26ZM177 106h30l2 24h-34ZM249 86h20l2 20h-24ZM246 128h26l2 20h-30Z" fill="#c8202f"/><path d="M784 8L779 62h10Z" fill="#ffe08a"/>
+<g fill="#ffc14f"><path d="M75 185h10v14H75ZM105 185h10v14h-10ZM105 215h10v14h-10ZM310 200h10v14h-10ZM350 200h10v14h-10ZM455 180h10v14h-10ZM480 208h10v14h-10ZM560 210h10v14h-10ZM620 210h10v14h-10ZM900 198h10v14h-10ZM950 198h10v14h-10ZM1035 180h10v14h-10ZM1130 210h10v14h-10ZM1200 210h10v14h-10ZM1300 188h10v14h-10ZM1335 212h10v14h-10ZM1420 206h10v14h-10ZM1490 206h10v14h-10Z"/></g><path d="M0 232Q800 214 1600 232V260H0Z" fill="#1b0f33"/></svg></header>
+
+<main>
+<section class="b vivo"><div class="w"><div class="tv"><div><video src="img/gioco.mp4" poster="img/gioco.jpg" width="960" height="600" autoplay muted loop playsinline aria-label="Il gioco in movimento: guida in centro, inseguimento, bazooka, piazza Tacito"></video></div><p><span>Girato dal gioco vero</span><i></i></p></div>
+<div><h2>Una città da prendere. A botte.</h2><p>Rubi una macchina, scappi da quattro pattuglie, porti la pizza a mamma. Tutto su un computer del 1982.</p><a class="bt" href="gioca.html">Gioca online</a><p>Gratis, nel browser. Anche dal telefono.</p></div></div></section><div class="arco"></div>
+
+<section class="b eroe"><div class="w"><img src="img/loris.jpg" alt="Loris: occhiali da sole, stecchino in bocca, giacca bianca" width="750" height="1000"><div><h2>Loris è tornato a Terni</h2><p>Giacca bianca, occhiali, telefonino: tutto a rate. Di suo ha soltanto lo stecchino.</p><p>Lo hanno appena rilasciato. Dalla cassaforte mancano quarantamila euro, e in città hanno già deciso di chi è la colpa. Per ripulirsi il nome gli toccano favori, consegne, corse a Maratta e parecchi parenti.</p><p>Intanto mamma chiede della pizza.</p></div></div></section>
+
+<section class="b" id="gioco"><div class="w"><h2>Tutta Terni in 64 KB</h2>
+<p>Guidi, corri, fai a botte e cerchi parcheggio in una città ricavata dalle mappe vere. Puoi seguire la storia, fare favori a mezza Terni o girare senza meta. La ZTL ti trova comunque.</p><p>Si comincia a pugni. Poi, a cercare bene, in giro si trovano pistola, mitra, bombe a mano e un bazooka che nessuno ammette di aver perso.</p>
+<ul class="num"><li><b>31</b>missioni, con una storia e il suo finale</li><li><b>4</b>zone: centro, stadio, Maratta, Cospea</li><li><b>8</b>musiche originali</li><li><b>0</b>parcheggi</li></ul>
+<div class="gal">
+<figure><img src="img/titolo.png" alt="La schermata del titolo" width="640" height="400"><figcaption>La schermata del titolo sul C64</figcaption></figure>
+<figure><img src="img/inseguimento.png" alt="Due pattuglie a piazza Buozzi" width="640" height="400"><figcaption>Piazza Buozzi, pattuglie in arrivo</figcaption></figure>
+<figure><img src="img/tacito.png" alt="Piazza Tacito con la fontana" width="640" height="400"><figcaption>Piazza Tacito, dove comincia la ZTL</figcaption></figure>
+<figure><img src="img/mappa.png" alt="La mappa del centro" width="640" height="400"><figcaption>La mappa con il navigatore</figcaption></figure>
+<figure><img src="img/pioggia.png" alt="Pioggia in centro" width="640" height="400"><figcaption>Quando piove si derapa. Tutti.</figcaption></figure>
+<figure><img src="img/bomba.png" alt="Una bomba a mano scoppia vicino a una pattuglia" width="640" height="400"><figcaption>Bomba a mano. Poi si scappa.</figcaption></figure>
+</div></div></section>
+
+<section class="b carta"><div class="w"><h2>Gente che incontri</h2><p>A Terni tutti sanno tutto. Il problema è farselo dire.</p><div class="volti">
+<figure><img src="img/ivana.jpg" alt=""><figcaption><b>Ivana, la mamma</b><br>Vuole la pizza. Calda.</figcaption></figure><figure><img src="img/elide.jpg" alt=""><figcaption><b>Nonna Elide</b><br>I suoi pampepati vanno consegnati interi</figcaption></figure><figure><img src="img/armando.jpg" alt=""><figcaption><b>Nonno Armando</b><br>Aspetta l'autobus</figcaption></figure><figure><img src="img/vanni.jpg" alt=""><figcaption><b>Vanni, lu Turbu</b><br>Elabora motori a Maratta</figcaption></figure><figure><img src="img/debora.jpg" alt=""><figcaption><b>Debora</b><br>Quella notte ha sentito qualcosa</figcaption></figure><figure><img src="img/proietti.jpg" alt=""><figcaption><b>Ispettore Proietti</b><br>Ti aspetta al varco</figcaption></figure></div></div></section>
+
+<section class="b carta" id="modi"><div class="w"><h2>Tutti i modi per giocare</h2><p>Il gioco è uno solo e il file è uno solo: cambia la macchina che lo legge. I tasti sono gli stessi dappertutto.</p>
+<div class="vie"><a href="gioca.html"><b>Nel browser</b>Computer, telefono, tablet. Niente da installare.</a><a href="#emulatore"><b>Windows, Mac, Linux</b>Con VICE, l'emulatore gratuito.</a><a href="#vero"><b>Commodore 64 vero</b>Kung Fu Flash, 1541 Ultimate o EasyFlash.</a><a href="#ultimate"><b>C64 Ultimate</b>Chiavetta USB e via. Anche Ultimate 64.</a></div></div></section>
+
+<section class="b" id="scarica"><div class="w"><h2>I file da scaricare</h2><div class="tab file"><table><thead><tr><th>File</th><th>A che cosa serve</th><th>Peso</th></tr></thead><tbody>
+<tr><td><a href="scarica/Terni-Violenta.crt" download><code>Terni-Violenta.crt</code></a></td><td>Il gioco. Basta questo, su ogni macchina.</td><td>1 MB</td></tr>
+<tr><td><a href="scarica/Terni-Violenta-Manuale.pdf"><code>Terni-Violenta-Manuale.pdf</code></a></td><td>Il manuale di 28 pagine, senza il finale.</td><td>8 MB</td></tr>
+<tr><td><a href="scarica/Terni-Violenta-Copertina.jpg" download><code>Terni-Violenta-Copertina.jpg</code></a></td><td>La copertina in grande, da stampare.</td><td>3 MB</td></tr>
+<tr><td><a href="scarica/frecce-joystick.vrs" download><code>frecce-joystick.vrs</code></a></td><td>Solo per VICE: le frecce fanno da joystick.</td><td>1 KB</td></tr></tbody></table></div></div>
+<div class="w due" style="margin-top:48px"><div><h2>Pensato per il Commodore 64</h2>
+<p>Terni Violenta è nato per il Commodore 64: 64 KB di memoria, 16 colori e una cartuccia da 1 MB. <strong>Questa è la versione originale.</strong></p>
+<p>La versione aggiornata per PC è in progetto e cambierà soltanto la grafica: stessa storia, stesse missioni, stessa Terni.</p>
+<a class="bt" href="scarica/Terni-Violenta.crt" download>Scarica il gioco</a><a class="bt v" href="scarica/Terni-Violenta-Manuale.pdf">Leggi il manuale</a></div>
+<div><h3>Che cosa serve</h3><ul class="l"><li><b>Il file</b> <code>Terni-Violenta.crt</code>: è lo stesso per C64 vero, C64 Ultimate ed emulatore.</li><li><b>Qualcosa che legga le cartucce EasyFlash</b> da 1 MB (tipo CRT 32).</li><li><b>Un C64 PAL</b>, cioè europeo. I C64 NTSC americani non sono supportati.</li><li><b>Un joystick in porta 2</b>, più la tastiera. Si gioca anche con la sola tastiera.</li></ul></div></div></section>
+
+<section class="b mac"><div class="w"><h2>Come si avvia, passo per passo</h2>
+<div class="nota"><p><b>A che punto sono le prove.</b> Il gioco è stato provato a fondo con l'emulatore VICE, non ancora su un C64 vero né su un C64 Ultimate. La versione nel browser è lo stesso file dentro lo stesso emulatore. Se lo provi lì, <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">raccontaci com'è andata</a>.</p></div>
+<div class="passi">
+<article id="browser"><div><h3>Nel browser</h3><p>La via più veloce, su qualsiasi dispositivo recente.</p><a class="bt" href="gioca.html">Gioca online</a></div><ol><li>Apri <a href="gioca.html">la pagina di gioco</a>, conferma di essere maggiorenne e premi <b>Gioca</b>.</li><li>Sul computer usa la tastiera o collega un controller.</li><li>Su telefono e tablet usa la leva e i pulsanti sullo schermo: ci sono tutti i tasti. In orizzontale si vede meglio.</li><li>Per smettere e riprendere usa la password del gioco, oppure <b>Salva qui</b>.</li></ol></article>
+<article id="vero"><div><h3>Su un C64 vero</h3><p>Un file .crt non si carica con LOAD da cassetta o dischetto: serve una cartuccia moderna che lo legga.</p><p><b>Inserisci e togli le cartucce sempre a computer spento.</b></p></div><div>
+<h4>Con Kung Fu Flash (microSD)</h4><ol><li>Copia <code>Terni-Violenta.crt</code> su una microSD formattata FAT.</li><li>A C64 spento, metti la scheda nella cartuccia e la cartuccia nel C64. Joystick in porta 2.</li><li>Accendi, scegli il file dal menu e avvialo.</li></ol>
+<h4>Con 1541 Ultimate-II o II+ (USB)</h4><ol><li>Copia il file su una chiavetta USB e inseriscila nella cartuccia.</li><li>Accendi e premi il pulsante centrale della cartuccia: si apre il menu.</li><li>Vai sul file, premi <kbd>RETURN</kbd> e scegli <b>Run Cartridge</b>.</li></ol>
+<h4>Con una cartuccia EasyFlash</h4><p>Il gioco viene scritto nella cartuccia e ci resta. Quello che c'era prima viene cancellato.</p><ol><li>Metti il programma <b>EasyProg</b> e <code>Terni-Violenta.crt</code> su un dispositivo che il C64 possa leggere: il più comodo è un SD2IEC.</li><li>A C64 spento, inserisci la EasyFlash e disattivala con il suo interruttore o ponticello, così il computer parte dal BASIC.</li><li>Avvia EasyProg, scegli di scrivere un file CRT e seleziona il gioco. Aspetta la fine.</li><li>Spegni, riattiva la cartuccia e riaccendi: il gioco parte da solo.</li></ol><p>Con un lettore 1541 il file non entra in un dischetto: va diviso prima con <b>EasySplit</b>. Se la cartuccia monta memorie SST39SF040, serve EasyProg 1.8.1 o successivo.</p></div></article>
+<article id="ultimate"><div><h3>Su C64 Ultimate</h3><p>Non serve nessuna cartuccia: la macchina la simula da sola. Vale anche per l'Ultimate 64.</p></div><ol><li>Copia <code>Terni-Violenta.crt</code> su una chiavetta USB e inseriscila.</li><li>Controlla nelle impostazioni che la macchina sia in modalità <b>PAL</b>.</li><li>Apri il menu: sul C64 Ultimate con l'interruttore multifunzione, sull'Ultimate 64 con una pressione breve del tasto di accensione.</li><li>Entra nella chiavetta, vai sul file, premi <kbd>RETURN</kbd> e scegli <b>Run Cartridge</b>. La macchina si riavvia e parte il gioco.</li><li>Joystick in <b>porta 2</b>.</li></ol></article>
+<article id="emulatore"><div><h3>Con un emulatore</h3><p>Consigliamo <a href="https://vice-emu.sourceforge.io/">VICE</a>, gratuito, per Windows, macOS e Linux.</p></div><div><ol><li>Installa VICE e apri <b>x64sc</b>, il suo C64 più fedele.</li><li>Imposta il modello <b>C64 PAL</b>.</li><li>Dal menu <b>File</b> scegli <b>Attach cartridge image</b> e apri <code>Terni-Violenta.crt</code>. Se non parte da solo, fai un reset.</li><li>Gioca con la tastiera, oppure assegna il tuo joystick alla porta 2 nelle impostazioni.</li></ol>
+<h4>Dal terminale, con le frecce come joystick</h4><p>Scarica anche <a href="scarica/frecce-joystick.vrs" download>frecce-joystick.vrs</a>: le frecce muovono, Shift sinistro è il fuoco.</p><pre><code>x64sc -pal -addconfig frecce-joystick.vrs -cartcrt Terni-Violenta.crt</code></pre><p>Non assegnare Spazio al fuoco del joystick: serve per salire e scendere dalle auto.</p></div></article>
+<article id="altre"><div><h3>Altre macchine e app</h3><p>Leggono i file .crt, ma qui il gioco <b>non è stato ancora provato</b>. Se ci riesci, raccontacelo.</p></div><ul class="l"><li><b>RetroArch e Batocera</b> (PC, Raspberry Pi, console portatili): nucleo <b>VICE x64sc</b>, modello C64 PAL, controller nella porta 2.</li><li><b>MiSTer FPGA</b>, core C64: copia il .crt sulla scheda SD e caricalo dal menu come cartuccia.</li><li><b>MEGA65</b>, core C64: copia il .crt sulla scheda SD e caricalo dal menu.</li><li><b>Telefono e tablet:</b> la strada consigliata è <a href="gioca.html">giocare nel browser</a>, con i pulsanti già pronti.</li><li><b>THEC64 e THEC64 Mini:</b> non possiamo garantire che leggano una cartuccia EasyFlash.</li></ul></article>
+</div></div></section>
+
+<section class="b carta" id="comandi"><div class="w"><h2>Comandi</h2><p>Ogni tasto si può cambiare dal menu. Con il joystick in porta 2 la leva muove e sterza. Per controller e telefono c'è la <a href="gioca.html#guida">tabella completa</a>.</p>
+<div class="tab"><table><thead><tr><th>Azione</th><th>Tasto</th><th>In auto</th><th>A piedi</th></tr></thead><tbody>
+<tr><td>Su, giù</td><td><kbd>W</kbd> <kbd>S</kbd></td><td data-l="In auto">gas, freno e retromarcia</td><td data-l="A piedi">cammina</td></tr>
+<tr><td>Sinistra, destra</td><td><kbd>A</kbd> <kbd>D</kbd></td><td data-l="In auto">sterza</td><td data-l="A piedi">cammina</td></tr>
+<tr><td>Fuoco</td><td><kbd>RETURN</kbd></td><td data-l="In auto">spara; clacson se disarmato</td><td data-l="A piedi">pugno, calcio, sparo</td></tr>
+<tr><td>Freno a mano</td><td>fuoco + lato</td><td data-l="In auto">derapa</td><td></td></tr>
+<tr><td>Sali, scendi</td><td><kbd>Spazio</kbd></td><td data-l="In auto">scende</td><td data-l="A piedi">ruba l'auto vicina</td></tr>
+<tr><td>Cambia arma</td><td><kbd>Q</kbd></td><td data-l="In auto">pugni, pistola, mitra; bombe e bazooka solo a piedi</td><td data-l="A piedi">uguale</td></tr>
+<tr><td>Clacson</td><td><kbd>H</kbd></td><td data-l="In auto">suona</td><td></td></tr>
+<tr><td>Mappa</td><td><kbd>M</kbd></td><td data-l="In auto">sceglie la meta</td><td data-l="A piedi">uguale</td></tr>
+<tr><td>Musica</td><td><kbd>F1</kbd></td><td data-l="In auto">accesa o spenta</td><td data-l="A piedi">uguale</td></tr>
+<tr><td>Pausa</td><td><kbd>P</kbd></td><td data-l="In auto">poi F5 password, F7 menu</td><td data-l="A piedi">uguale</td></tr></tbody></table></div>
+<p><b>Per salvare</b> metti in pausa, premi <kbd>F5</kbd> e annota i 14 caratteri della password. Per riprendere, scegli PASSWORD dal menu. La stessa password vale nel browser, sull'emulatore e sul C64 vero.</p></div></section>
+
+<section class="b" id="bug"><div class="w due"><div><h2>Se qualcosa non va</h2><ul class="l"><li><b>Schermo nero:</b> la cartuccia o l'emulatore potrebbe non riconoscere il tipo EasyFlash da 1 MB. Aggiorna il firmware e disattiva le espansioni di memoria (REU).</li><li><b>Immagine disturbata o gioco instabile:</b> controlla che la macchina sia in modalità PAL.</li><li><b>Il joystick non risponde:</b> spostalo nella porta 2.</li><li><b>Spazio non fa salire in auto:</b> nell'emulatore è assegnato al fuoco, cambia quel tasto.</li></ul></div>
+<div><h3>Hai trovato un bug?</h3><p>È un lavoro amatoriale e può averne. Ogni consiglio e ogni segnalazione è ben accetto: scrivi che macchina usi, che cosa stavi facendo e, se puoi, la password e una foto dello schermo. Se non hai un account GitHub, scrivi a <a href="mailto:terniviolenta@gmail.com">terniviolenta@gmail.com</a>.</p><a class="bt" href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un bug</a></div></div></section>
+</main>
+<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('video');v.removeAttribute('autoplay');v.pause();v.controls=true}</script>
+
+<footer class="b" id="avvertenze"><div class="w"><h2>Avvertenze e crediti</h2><div class="due"><div>
+<div class="eta"><b>18+</b><span>Vietato ai minori di 18 anni.</span></div><p>Terni Violenta è un'opera ironica, satirica e di fantasia: amatoriale, gratuita, senza scopo di lucro. La città è vera, i fatti no. Viene offerta così com'è, senza garanzie, e chi la usa lo fa sotto la propria responsabilità.</p>
+<h3>Personaggi</h3><p>Le persone reali che compaiono, Alessandro, Alessio, Simone e Il Forzanti, hanno dato il loro consenso. Cristian è l'autore. Quello che dicono e fanno nel gioco è inventato. Tutti gli altri personaggi sono inventati, sindaco, polizia e guardie compresi, e ogni somiglianza con persone esistenti è casuale.</p>
+<h3>Contenuti</h3><p>Violenza a fumetti con sangue ed esplosioni, armi, furti, fumo, alcol, allusioni e parolacce. Il gioco non invita a imitare niente e non approva niente: rubare auto, fare a botte e tirare bombe vanno bene solo qui dentro.</p><p>Il bollino 18+ è un'indicazione dell'autore: il gioco non è stato classificato da PEGI, USK, ESRB o altri enti.</p>
+<h3>Salute</h3><p>Ci sono lampi, scoppi e colori che cambiano in fretta. Chi soffre di epilessia fotosensibile senta prima il medico; chi avverte fastidio smetta subito.</p>
+<h3>Dati personali</h3><p>Il sito non chiede registrazione, non usa cookie di profilazione e non raccoglie dati. Con «Salva qui» la partita resta nel tuo browser. Il sito è ospitato su GitHub, che può registrare dati tecnici di accesso secondo la propria informativa.</p></div><div>
+<h3>Nessun legame</h3><p>Il progetto non è affiliato, approvato o sponsorizzato da altri giochi o dai loro produttori, dai titolari del marchio Commodore, dal Comune di Terni, dalla Ternana, dalle forze dell'ordine o da qualsiasi azienda. I marchi appartengono ai rispettivi proprietari; negozi, marche e prodotti con il nome storpiato sono parodie e l'Amaro Ramarro non esiste. La Lancia di Luce è un'opera di Arnaldo Pomodoro e qui compare in un disegno originale.</p>
+<h3>Crediti</h3><p>Ideazione e sviluppo di Cristian Subrero, con l'aiuto dell'intelligenza artificiale. Mappa: dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, licenza ODbL. Musiche e grafica originali. La versione nel browser usa <a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> (GPL 3) e VICE (GPL 2 o successiva): <a href="emulatore/LEGGIMI.txt">licenze e sorgenti</a>.</p><p>© 2026 Cristian Subrero. Si può scaricare e giocare gratis; non si può vendere né ripubblicare modificato senza permesso. L'emulatore resta sotto le sue licenze.</p>
+<h3>Contatti</h3><p>Email: <a href="mailto:terniviolenta@gmail.com">terniviolenta@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/terniviolenta/">@terniviolenta</a></p>
+<h3>Un contenuto ti riguarda?</h3><p>Se pensi che leda un tuo diritto, <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">segnalalo</a> o scrivi all'email qui sopra: sarà valutato subito e, se serve, corretto o tolto.</p></div></div><p><a href="https://github.com/terniviolenta/terniviolenta.github.io/blob/main/AVVERTENZE.md">Testo completo delle avvertenze</a></p></div></footer>
+</body></html>

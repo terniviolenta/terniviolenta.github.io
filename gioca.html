@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Gioca a Terni Violenta nel browser</title>
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Terni Violenta per Commodore 64, da giocare subito nel browser: con la tastiera, col controller o con i pulsanti sullo schermo del telefono.">
+<link rel="stylesheet" href="js/gioca.css?v=ff31e96f">
+</head>
+<body>
+<header><a href="index.html">Terni Violenta</a><a href="#guida">Come si gioca</a><a href="index.html#scarica">Scarica</a></header>
+<main id="gioca">
+<div class="schermo"><div id="game"></div>
+<div class="avvio" id="avvio"><img src="img/titolo.png" alt="La schermata del titolo" width="640" height="400"><p class="eta"><b>18+</b><span>Vietato ai minori di 18 anni. Gioco ironico e di fantasia, con violenza a fumetti, parolacce e lampi di luce.</span></p><button id="via" class="bt">Ho 18 anni: gioca</button><p id="stato">Si caricano circa 3 MB. L'audio parte insieme al gioco.</p></div>
+<p id="avviso" role="status" hidden></p></div>
+<div class="leva" id="leva" aria-label="Leva"><i></i><b id="pomo"></b></div>
+<div class="azioni"><button data-c="Fuoco" class="fuoco">Fuoco</button><button data-c="Space">Sali Scendi<kbd>Spazio</kbd></button><button data-c="KeyQ">Arma<kbd>Q</kbd></button></div>
+<div class="tasti"><button data-c="KeyH">Clacson<kbd>H</kbd></button><button data-c="KeyM">Mappa<kbd>M</kbd></button><button data-c="KeyP">Pausa<kbd>P</kbd></button><button data-c="F1">Musica<kbd>F1</kbd></button><button data-c="F5">Password<kbd>F5</kbd></button><button data-c="F7">Menu<kbd>F7</kbd></button><button data-c="Enter">Invio<kbd>RETURN</kbd></button><button data-c="Escape">Salta intro<kbd>RUN/STOP</kbd></button><button id="btast" aria-expanded="false">Tastiera<kbd>A-Z</kbd></button></div>
+<div class="tastiera" id="tastiera" hidden></div>
+<div class="servizio"><button id="baudio">Audio: sì</button><button id="bpieno">Schermo intero</button><button id="bsalva">Salva qui</button><button id="bcarica">Riprendi</button><button id="briavvia">Ricomincia</button></div>
+</main>
+<section id="guida"><div class="w">
+<h1>Come si gioca, dappertutto</h1>
+<p>È lo stesso gioco della cartuccia: gira dentro un emulatore del Commodore 64, qui nella pagina. Non serve installare niente.</p>
+<div class="tab"><table><thead><tr><th>Azione</th><th>Tastiera</th><th>Controller</th><th>Telefono e tablet</th></tr></thead><tbody>
+<tr><td>Muoversi, sterzare</td><td data-l="Tastiera"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oppure le frecce</td><td data-l="Controller">croce o levetta sinistra</td><td data-l="Telefono">la leva a sinistra</td></tr>
+<tr><td>Fuoco, pugno, calcio</td><td data-l="Tastiera"><kbd>Invio</kbd> oppure <kbd>Maiusc</kbd></td><td data-l="Controller">A (croce)</td><td data-l="Telefono">Fuoco</td></tr>
+<tr><td>Freno a mano</td><td data-l="Tastiera">fuoco e un lato insieme</td><td data-l="Controller">fuoco e un lato insieme</td><td data-l="Telefono">Fuoco e la leva di lato</td></tr>
+<tr><td>Sali, scendi, ruba</td><td data-l="Tastiera"><kbd>Spazio</kbd></td><td data-l="Controller">B (cerchio)</td><td data-l="Telefono">Sali Scendi</td></tr>
+<tr><td>Cambia arma</td><td data-l="Tastiera"><kbd>Q</kbd></td><td data-l="Controller">X (quadrato)</td><td data-l="Telefono">Arma</td></tr>
+<tr><td>Clacson</td><td data-l="Tastiera"><kbd>H</kbd></td><td data-l="Controller">Y (triangolo)</td><td data-l="Telefono">Clacson</td></tr>
+<tr><td>Mappa</td><td data-l="Tastiera"><kbd>M</kbd></td><td data-l="Controller">Select, Share</td><td data-l="Telefono">Mappa</td></tr>
+<tr><td>Pausa</td><td data-l="Tastiera"><kbd>P</kbd></td><td data-l="Controller">Start, Options</td><td data-l="Telefono">Pausa</td></tr>
+<tr><td>Musica sì o no</td><td data-l="Tastiera"><kbd>F1</kbd></td><td data-l="Controller">L1</td><td data-l="Telefono">Musica</td></tr>
+<tr><td>Password (in pausa)</td><td data-l="Tastiera"><kbd>F5</kbd></td><td data-l="Controller">L2</td><td data-l="Telefono">Password</td></tr>
+<tr><td>Torna al menu (in pausa)</td><td data-l="Tastiera"><kbd>F7</kbd></td><td data-l="Controller">R2</td><td data-l="Telefono">Menu</td></tr>
+<tr><td>Salta l'intro</td><td data-l="Tastiera"><kbd>Esc</kbd>, fa da RUN/STOP</td><td data-l="Controller">R1</td><td data-l="Telefono">Salta intro</td></tr>
+</tbody></table></div>
+<h2>Le armi</h2><p>Il pulsante dell'arma passa da pugni a pistola, mitra, bomba a mano e bazooka, saltando quelle scariche. Bombe e bazooka si usano solo a piedi: tira e allontanati, perché lo scoppio prende anche te.</p>
+<h2>Se i tasti F fanno altro</h2><p>Su molti portatili <kbd>F1</kbd>, <kbd>F5</kbd> e <kbd>F7</kbd> comandano volume e luminosità: tieni premuto <kbd>Fn</kbd>, oppure usa i pulsanti sotto lo schermo.</p>
+<h2>Salvare</h2><p>Il gioco ha la sua <b>password</b>: metti in pausa, premi F5 e scrivi i 14 caratteri. Vale dappertutto, anche sul Commodore 64 vero. In più qui trovi <b>Salva qui</b>, che fotografa la partita nell'istante in cui premi: resta soltanto in questo browser e sparisce se cancelli i dati del sito.</p>
+<h2>Se va lento o senza suono</h2><p>Chiudi le altre schede e usa un browser aggiornato. Se il telefono non ce la fa, la pagina alleggerisce il suono da sola. Senza audio, controlla che il telefono non sia in modalità silenziosa.</p>
+<h2>Che cosa c'è sotto</h2><p>La pagina usa <a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> 4.2.3 (GPL 3) e il nucleo <a href="https://github.com/EmulatorJS/vice-libretro">VICE x64sc</a> (GPL 2 o successiva), copiati in questo sito. <a href="emulatore/LEGGIMI.txt">Licenze, sorgenti e modifiche</a>. Partite, salvataggi e tasti premuti restano nel tuo browser.</p>
+<p><a href="index.html">Torna alla presentazione</a> · <a href="index.html#avvertenze">Avvertenze</a> · <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un problema</a></p>
+</div></section>
+<script>const VERSIONE='88a16234';</script>
+<script src="js/gioca.js?v=4373d34f"></script>
+</body>
+</html>
