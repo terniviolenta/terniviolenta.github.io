@@ -17,7 +17,7 @@
 <div class="leva" id="leva" aria-label="Leva: puntala dove vuoi andare"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -47L13 -29H-13Z" transform="rotate(0)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(90)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(180)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(270)"/></svg><b id="pomo"></b></div>
 <div class="rapidi"><button data-c="KeyM">Mappa</button><button data-c="KeyP">Pausa</button><button data-c="KeyH">Clacson</button><button id="baltro" aria-expanded="false">Altro</button><button id="besci">Esci</button></div>
 <div class="azioni"><button data-c="Fuoco" class="fuoco">Fuoco<kbd>Z</kbd></button><button data-c="Space">Sali Scendi<kbd>Spazio</kbd></button><button data-c="KeyQ">Arma<kbd>Q</kbd></button></div>
-<div class="tasti"><button data-c="KeyH">Clacson<kbd>H</kbd></button><button data-c="KeyM">Mappa<kbd>M</kbd></button><button data-c="KeyP">Pausa<kbd>P</kbd></button><button data-c="F1">Musica<kbd>F1</kbd></button><button data-c="F5">Password<kbd>F5</kbd></button><button data-c="F7">Menu<kbd>F7</kbd></button><button data-c="Enter">Invio<kbd>RETURN</kbd></button><button data-c="Escape">Salta intro<kbd>RUN/STOP</kbd></button><button id="btast" aria-expanded="false">Tastiera<kbd>A-Z</kbd></button></div>
+<div class="tasti"><button data-c="KeyH">Clacson<kbd>H</kbd></button><button data-c="KeyM">Mappa<kbd>M</kbd></button><button data-c="KeyP">Pausa<kbd>P</kbd></button><button data-c="F1">Musica<kbd>F1</kbd></button><button data-c="F5">Password<kbd>F5</kbd></button><button data-c="F7">Menu<kbd>F7</kbd></button><button data-c="Enter">Invio<kbd>RETURN</kbd></button><button data-c="Escape">Salta<kbd>X</kbd></button><button id="btast" aria-expanded="false">Tastiera<kbd>A-Z</kbd></button></div>
 <div class="tastiera" id="tastiera" hidden></div>
 <div class="servizio"><button id="bpieno">Schermo intero</button><button id="bguida" aria-pressed="false">Guida: classica</button><button id="baudio">Audio: sì</button><button id="bsalva">Salva qui</button><button id="bcarica">Riprendi</button><button id="briavvia">Ricomincia</button></div>
 </main>
@@ -27,6 +27,8 @@
 <h2>Guidare, il modo facile</h2><p>Con la <b>guida facile</b> punti la leva dove vuoi andare e l'auto ci va da sola: accelera, sterza, rallenta nelle curve strette e fa manovra se resta contro un muro. Lascia la leva e si ferma. Sul telefono è già accesa; al computer e col controller si accende con il pulsante <b>Guida</b> sotto lo schermo.</p><p>Con la <b>guida classica</b>, quella del Commodore 64, su accelera, giù frena e i lati girano il volante.</p>
 <h2>Perché l'auto rallenta</h2><p>Il <b>lampo giallo</b> è una botta: ogni urto forte ti toglie anche metà della velocità. Dopo quattro l'auto <b>fuma</b> e va piano finché non la cambi o non passi da zio Gino, che per 50 euro la sistema. Rallenta un po' anche nelle curve tenute a tutta velocità.</p>
 <h2>Le stelle della polizia</h2><p>Sono in basso a destra, sotto i km/h: più sono, più ti cercano. Un avviso lungo può coprirle per un paio di secondi.</p>
+<h2 id="limiti">Dove finisce la mappa</h2><p>La mappa ha dei limiti, ed è normale arrivarci. La città è un rettangolo di circa 2 chilometri per 1,3. In fondo a <b>ovest</b>, per esempio da viale Cesare Battisti, lo schermo si spegne un attimo e si riparte da <b>Maratta</b>; in fondo a <b>sud</b> si va a <b>Cospea</b>. A <b>nord</b>, dietro la stazione, e a <b>est</b>, in fondo a viale Brin, non si passa. <a href="index.html#limiti">Guarda la mappa dei limiti</a>.</p>
+<h2>Schermo intero al computer</h2><p><kbd>Esc</kbd> fa uscire da schermo intero. Per saltare i dialoghi usa <kbd>X</kbd>.</p>
 <h2>Schermo intero sul telefono</h2><p>Premi <b>Schermo intero</b> e gira il telefono: il gioco occupa tutta l'altezza e i comandi ci stanno sopra, trasparenti. Funziona anche con la rotazione bloccata.</p>
 <h2>Tutti i comandi</h2>
 <div class="tab"><table><thead><tr><th>Azione</th><th>Tastiera</th><th>Controller</th><th>Telefono e tablet</th></tr></thead><tbody>
@@ -41,7 +43,7 @@
 <tr><td>Musica sì o no</td><td data-l="Tastiera"><kbd>F1</kbd></td><td data-l="Controller">L1</td><td data-l="Telefono">Musica</td></tr>
 <tr><td>Password (in pausa)</td><td data-l="Tastiera"><kbd>F5</kbd></td><td data-l="Controller">L2</td><td data-l="Telefono">Password</td></tr>
 <tr><td>Torna al menu (in pausa)</td><td data-l="Tastiera"><kbd>F7</kbd></td><td data-l="Controller">R2</td><td data-l="Telefono">Menu</td></tr>
-<tr><td>Salta l'intro</td><td data-l="Tastiera"><kbd>Esc</kbd>, fa da RUN/STOP</td><td data-l="Controller">R1</td><td data-l="Telefono">Salta intro</td></tr>
+<tr><td>Salta i dialoghi e l'intro</td><td data-l="Tastiera"><kbd>X</kbd>, che fa da RUN/STOP. Anche <kbd>Esc</kbd>, ma non a schermo intero</td><td data-l="Controller">R1</td><td data-l="Telefono">Salta</td></tr>
 </tbody></table></div>
 <h2>Le armi</h2><p>Il pulsante dell'arma passa da pugni a pistola, mitra, bomba a mano e bazooka, saltando quelle scariche. Bombe e bazooka si usano solo a piedi: tira e allontanati, perché lo scoppio prende anche te.</p>
 <h2>Se i tasti F fanno altro</h2><p>Su molti portatili <kbd>F1</kbd>, <kbd>F5</kbd> e <kbd>F7</kbd> comandano volume e luminosità: tieni premuto <kbd>Fn</kbd>, oppure usa i pulsanti sotto lo schermo.</p>
@@ -51,7 +53,7 @@
 <p><a href="index.html">Torna alla presentazione</a> · <a href="index.html#avvertenze">Avvertenze</a> · <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un problema o correggi il dialetto</a></p>
 </div></section>
 <script>const MEMORIA={"a":11232,"fa":"a9378501a93a8d00de6820d086a58b8d","b":33274,"fb":"a200865a8e40048e5004a545f00aa532","chiede":40150,"inov":40152,"kmap":36911,"n":11};</script>
-<script>const VERSIONE='a0bc1dd0';</script>
-<script src="js/gioca.js?v=24f14b6c"></script>
+<script>const VERSIONE='b9ee0bc4';</script>
+<script src="js/gioca.js?v=8fbc282f"></script>
 </body>
 </html>

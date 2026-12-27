@@ -155,9 +155,24 @@ Leggono i file `.crt`, ma qui il gioco **non è stato ancora provato**.
 | Sali, arma, clacson | Spazio, Q, H | B, X, Y | pulsanti omonimi |
 | Mappa, pausa | M, P | Select, Start | pulsanti omonimi |
 | F1, F5, F7 | F1, F5, F7 | L1, L2, R2 | Musica, Password, Menu |
-| RUN/STOP | Esc | R1 | Salta intro |
+| Salta dialoghi e intro (RUN/STOP) | X, oppure Esc se non sei a schermo intero | R1 | Salta |
 
 Ogni tasto si può cambiare dal menu. **Per salvare**, metti in pausa, premi F5 e annota i 14 caratteri della password: le reinserisci dal menu alla voce PASSWORD.
+
+## Dove finisce la mappa
+
+La mappa ha dei limiti, ed è normale arrivarci. La città è un rettangolo di circa 2 km per 1,3, con altri due quartieri a parte.
+
+![La mappa della città con i suoi quattro bordi](img/limiti.jpg)
+
+| Bordo | Che cosa succede |
+|---|---|
+| Ovest (viale Cesare Battisti, viale Borzacchini) | si passa a Maratta |
+| Sud (viale dello Stadio, corso del Popolo) | si passa a Cospea |
+| Nord (dietro la stazione) | non si passa |
+| Est (viale Brin, via Gramsci) | non si passa |
+
+Quando si cambia quartiere lo schermo si spegne un attimo. Da Maratta e da Cospea si torna in città da quasi ogni bordo: non si prosegue soltanto a ovest di Maratta e a sud di Cospea.
 
 ## Se qualcosa non va
 
