@@ -31,11 +31,11 @@ function tutto(){assi.clear();WASD.clear();fila.length=0;for(const[c,s]of chi){s
 
 /* --- tastiera --- */
 const FRECCE={ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,ShiftLeft:0,ShiftRight:0,NumpadEnter:'Enter'};
-/* La Z spara: e' piu' comoda di Invio. Resta una lettera dove serve: nella schermata della password, mentre si sceglie un tasto nuovo
-   nel menu e se nel gioco la Z e' stata data a un altro comando */
-const zeta=()=>{if(base<0)trova();if(base<0)return 0;const H=heap(),scritto=(o,...p)=>p.every((c,i)=>H[base+0xc000+o+i]===c);   // PASSWORD in cima, PREMI TASTO in una riga del menu
-  return scritto(96,16,1,19,19,23,15,18,4)||Array.from({length:18},(_,r)=>r*40+265).some(o=>scritto(o,16,18,5,13,9))||H.subarray(base+MEMORIA.kmap,base+MEMORIA.kmap+MEMORIA.n).includes(12)?'KeyZ':0};
-const codice=e=>{if(e.code in FRECCE)return FRECCE[e.code];if(/^[a-z]$/i.test(e.key)){const c='Key'+e.key.toUpperCase();return c==='KeyZ'?zeta():c}return KC[e.code]?e.code:null};
+/* La Z spara: e' piu' comoda di Invio. La X fa da RUN/STOP e salta i dialoghi: a schermo intero Esc se lo prende il browser. Restano lettere dove serve: nella schermata della password, mentre si sceglie un tasto nuovo
+   nel menu e se nel gioco sono state date a un altro comando */
+const speciale=(c,cod,fa)=>{if(base<0)trova();if(base<0)return fa;const H=heap(),scritto=(o,...p)=>p.every((c,i)=>H[base+0xc000+o+i]===c);   // PASSWORD in cima, PREMI TASTO in una riga del menu
+  return scritto(96,16,1,19,19,23,15,18,4)||Array.from({length:18},(_,r)=>r*40+265).some(o=>scritto(o,16,18,5,13,9))||H.subarray(base+MEMORIA.kmap,base+MEMORIA.kmap+MEMORIA.n).includes(cod)?c:fa};
+const codice=e=>{if(e.code in FRECCE)return FRECCE[e.code];if(/^[a-z]$/i.test(e.key)){const c='Key'+e.key.toUpperCase();return c==='KeyZ'?speciale(c,12,0):c==='KeyX'?speciale(c,23,'Escape'):c}return KC[e.code]?e.code:null};
 const giu=new Map();
 addEventListener('keydown',e=>{if(e.isTrusted)tasto(e,true)},true);
 addEventListener('keyup',e=>{if(e.isTrusted)tasto(e,false)},true);
@@ -141,9 +141,9 @@ const esci=()=>{if(vero())(document.exitFullscreen||document.webkitExitFullscree
 $('#besci').onclick=esci;
 $('#bpieno').onclick=()=>{if(box.classList.contains('pieno'))return esci();grande(true);const f=box.requestFullscreen||box.webkitRequestFullscreen;
   if(f)Promise.resolve(f.call(box,{navigationUI:'hide'})).then(()=>tocco.matches&&screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{});
-  if(tocco.matches&&innerHeight>innerWidth)avviso('Gira il telefono in orizzontale')};
+  if(!tocco.matches)avviso('X salta i dialoghi, Esc esce da schermo intero',5000);else if(innerHeight>innerWidth)avviso('Gira il telefono in orizzontale')};
 $('#baltro').onclick=()=>$('#baltro').setAttribute('aria-expanded',String(box.classList.toggle('altro')));
-addEventListener('keydown',e=>{if(e.code==='Escape'&&!vero())grande(false)},true);
+addEventListener('keydown',e=>{if(e.isTrusted&&e.code==='Escape'&&!vero())grande(false)},true);
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>grande(!!vero()));
 let girando=false;for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(girando)return;girando=true;misura();setTimeout(()=>{girando=false;misura()},200)});
 
