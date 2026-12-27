@@ -16,7 +16,7 @@
 <p id="avviso" role="status" hidden></p></div>
 <div class="leva" id="leva" aria-label="Leva: puntala dove vuoi andare"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -47L13 -29H-13Z" transform="rotate(0)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(90)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(180)"/><path d="M0 -47L13 -29H-13Z" transform="rotate(270)"/></svg><b id="pomo"></b></div>
 <div class="rapidi"><button data-c="KeyM">Mappa</button><button data-c="KeyP">Pausa</button><button data-c="KeyH">Clacson</button><button id="baltro" aria-expanded="false">Altro</button><button id="besci">Esci</button></div>
-<div class="azioni"><button data-c="Fuoco" class="fuoco">Fuoco</button><button data-c="Space">Sali Scendi<kbd>Spazio</kbd></button><button data-c="KeyQ">Arma<kbd>Q</kbd></button></div>
+<div class="azioni"><button data-c="Fuoco" class="fuoco">Fuoco<kbd>Z</kbd></button><button data-c="Space">Sali Scendi<kbd>Spazio</kbd></button><button data-c="KeyQ">Arma<kbd>Q</kbd></button></div>
 <div class="tasti"><button data-c="KeyH">Clacson<kbd>H</kbd></button><button data-c="KeyM">Mappa<kbd>M</kbd></button><button data-c="KeyP">Pausa<kbd>P</kbd></button><button data-c="F1">Musica<kbd>F1</kbd></button><button data-c="F5">Password<kbd>F5</kbd></button><button data-c="F7">Menu<kbd>F7</kbd></button><button data-c="Enter">Invio<kbd>RETURN</kbd></button><button data-c="Escape">Salta intro<kbd>RUN/STOP</kbd></button><button id="btast" aria-expanded="false">Tastiera<kbd>A-Z</kbd></button></div>
 <div class="tastiera" id="tastiera" hidden></div>
 <div class="servizio"><button id="bpieno">Schermo intero</button><button id="bguida" aria-pressed="false">Guida: classica</button><button id="baudio">Audio: sì</button><button id="bsalva">Salva qui</button><button id="bcarica">Riprendi</button><button id="briavvia">Ricomincia</button></div>
@@ -25,11 +25,13 @@
 <h1>Come si gioca, dappertutto</h1>
 <p>È lo stesso gioco della cartuccia: gira dentro un emulatore del Commodore 64, qui nella pagina. Non serve installare niente.</p>
 <h2>Guidare, il modo facile</h2><p>Con la <b>guida facile</b> punti la leva dove vuoi andare e l'auto ci va da sola: accelera, sterza, rallenta nelle curve strette e fa manovra se resta contro un muro. Lascia la leva e si ferma. Sul telefono è già accesa; al computer e col controller si accende con il pulsante <b>Guida</b> sotto lo schermo.</p><p>Con la <b>guida classica</b>, quella del Commodore 64, su accelera, giù frena e i lati girano il volante.</p>
+<h2>Perché l'auto rallenta</h2><p>Il <b>lampo giallo</b> è una botta: ogni urto forte ti toglie anche metà della velocità. Dopo quattro l'auto <b>fuma</b> e va piano finché non la cambi o non passi da zio Gino, che per 50 euro la sistema. Rallenta un po' anche nelle curve tenute a tutta velocità.</p>
+<h2>Le stelle della polizia</h2><p>Sono in basso a destra, sotto i km/h: più sono, più ti cercano. Un avviso lungo può coprirle per un paio di secondi.</p>
 <h2>Schermo intero sul telefono</h2><p>Premi <b>Schermo intero</b> e gira il telefono: il gioco occupa tutta l'altezza e i comandi ci stanno sopra, trasparenti. Funziona anche con la rotazione bloccata.</p>
 <h2>Tutti i comandi</h2>
 <div class="tab"><table><thead><tr><th>Azione</th><th>Tastiera</th><th>Controller</th><th>Telefono e tablet</th></tr></thead><tbody>
 <tr><td>Muoversi, sterzare</td><td data-l="Tastiera"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oppure le frecce</td><td data-l="Controller">croce o levetta sinistra</td><td data-l="Telefono">la leva: puntala dove vuoi andare</td></tr>
-<tr><td>Fuoco, pugno, calcio</td><td data-l="Tastiera"><kbd>Invio</kbd> oppure <kbd>Maiusc</kbd></td><td data-l="Controller">A (croce)</td><td data-l="Telefono">Fuoco</td></tr>
+<tr><td>Fuoco, pugno, calcio</td><td data-l="Tastiera"><kbd>Z</kbd>, oppure <kbd>Invio</kbd> o <kbd>Maiusc</kbd></td><td data-l="Controller">A (croce)</td><td data-l="Telefono">Fuoco</td></tr>
 <tr><td>Freno a mano</td><td data-l="Tastiera">fuoco e un lato insieme</td><td data-l="Controller">fuoco e un lato insieme</td><td data-l="Telefono">Fuoco e la leva di lato</td></tr>
 <tr><td>Sali, scendi, ruba</td><td data-l="Tastiera"><kbd>Spazio</kbd></td><td data-l="Controller">B (cerchio)</td><td data-l="Telefono">Sali Scendi</td></tr>
 <tr><td>Cambia arma</td><td data-l="Tastiera"><kbd>Q</kbd></td><td data-l="Controller">X (quadrato)</td><td data-l="Telefono">Arma</td></tr>
@@ -46,10 +48,10 @@
 <h2>Salvare</h2><p>Il gioco ha la sua <b>password</b>: metti in pausa, premi F5 e scrivi i 14 caratteri. Vale dappertutto, anche sul Commodore 64 vero. In più qui trovi <b>Salva qui</b>, che fotografa la partita nell'istante in cui premi: resta soltanto in questo browser e sparisce se cancelli i dati del sito.</p>
 <h2>Se va lento o senza suono</h2><p>Chiudi le altre schede e usa un browser aggiornato. Se il telefono non ce la fa, la pagina alleggerisce il suono da sola. Senza audio, controlla che il telefono non sia in modalità silenziosa.</p>
 <h2>Che cosa c'è sotto</h2><p>La pagina usa <a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> 4.2.3 (GPL 3) e il nucleo <a href="https://github.com/EmulatorJS/vice-libretro">VICE x64sc</a> (GPL 2 o successiva), copiati in questo sito. <a href="emulatore/LEGGIMI.txt">Licenze, sorgenti e modifiche</a>. Partite, salvataggi e tasti premuti restano nel tuo browser.</p>
-<p><a href="index.html">Torna alla presentazione</a> · <a href="index.html#avvertenze">Avvertenze</a> · <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un problema</a></p>
+<p><a href="index.html">Torna alla presentazione</a> · <a href="index.html#avvertenze">Avvertenze</a> · <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un problema o correggi il dialetto</a></p>
 </div></section>
-<script>const MEMORIA={"a":11232,"fa":"a9378501a93a8d00de6820d086a58b8d","b":33274,"fb":"a200865a8e40048e5004a545f00aa532","chiede":40150,"inov":40152};</script>
-<script>const VERSIONE='b06e893b';</script>
-<script src="js/gioca.js?v=afb99bba"></script>
+<script>const MEMORIA={"a":11232,"fa":"a9378501a93a8d00de6820d086a58b8d","b":33274,"fb":"a200865a8e40048e5004a545f00aa532","chiede":40150,"inov":40152,"kmap":36911,"n":11};</script>
+<script>const VERSIONE='2c1dd787';</script>
+<script src="js/gioca.js?v=24f14b6c"></script>
 </body>
 </html>

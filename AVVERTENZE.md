@@ -10,7 +10,7 @@ Terni Violenta è un'opera **ironica, satirica e di fantasia**: una parodia amat
 
 Il gioco è stato provato a lungo in emulazione, non ancora su un C64 vero, e può contenere errori o bloccarsi. Viene offerto così com'è, senza garanzie: chi lo usa lo fa sotto la propria responsabilità, compreso quando scrive una cartuccia o collega un dispositivo al proprio computer.
 
-**Ogni consiglio e ogni segnalazione di bug è ben accetto.** Apri una segnalazione nella sezione *Issues*, oppure scrivi a [terniviolenta@gmail.com](mailto:terniviolenta@gmail.com), e, se puoi, scrivi:
+**Ogni consiglio, ogni segnalazione di bug e ogni correzione del dialetto ternano è ben accetta.** Apri una segnalazione nella sezione *Issues*, oppure scrivi a [terniviolenta@gmail.com](mailto:terniviolenta@gmail.com), e, se puoi, scrivi:
 
 - che cosa stavi facendo e in quale missione o via;
 - se giocavi nel browser, con un emulatore o su un C64 vero;

@@ -23,6 +23,8 @@ nav div{display:flex;gap:4px;overflow-x:auto;max-width:1200px;margin:auto;paddin
 .sky{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,19vw,260px);z-index:1}
 .bt{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border-radius:5px;font-weight:700;text-decoration:none;background:var(--rosso);color:#fff;box-shadow:0 5px 0 #6d0d18;margin:6px 10px 10px 0}
 .bt.v{background:#14713a;box-shadow:0 5px 0 #0a3e1f}.bt:hover{transform:translateY(2px)}:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.gioca{display:flex;align-items:center;gap:18px;width:min(100%,520px);min-height:96px;margin:22px 0 0;padding:14px 26px;border-radius:8px;background:var(--rosso);color:#fff;text-decoration:none;font:800 clamp(34px,4vw,44px)/1 var(--tit);box-shadow:0 0 0 4px #fff,0 11px 0 4px #6d0d18}.gioca svg{flex:none;width:46px;fill:#fff}.gioca small{display:block;margin-top:8px;font:600 16px/1.25 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}.gioca:hover{background:#dd2a3a}.gioca:active{transform:translateY(7px);box-shadow:0 0 0 4px #fff,0 4px 0 4px #6d0d18}
+.altri{display:inline-block;margin-top:30px;padding:8px 0;font-weight:600;text-underline-offset:4px;text-shadow:0 2px 0 #35185f}nav a.ora{background:var(--rosso);color:#fff}nav a.ora:hover{color:#fff;background:#dd2a3a}
 .carta{background:var(--carta);color:var(--ink)}.carta h2{color:#a5121f}.carta a{color:#0f6a35;font-weight:600}
 .due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}figure{margin:0}.gal img{width:100%;image-rendering:pixelated;border:6px solid #07050c;border-radius:10px;background:#000}figcaption{font-size:15px;padding-top:6px;color:#e2d7f4}
@@ -50,12 +52,13 @@ kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;color
 </style>
 </head>
 <body>
-<nav aria-label="Sezioni"><div><a href="gioca.html">Gioca online</a><a href="#gioco">Il gioco</a><a href="#modi">Come giocare</a><a href="#scarica">Scarica</a><a href="#comandi">Comandi</a><a href="#bug">Problemi e bug</a><a href="#avvertenze">Avvertenze</a></div></nav>
+<nav aria-label="Sezioni"><div><a class="ora" href="gioca.html">Gioca online</a><a href="#gioco">Il gioco</a><a href="#modi">Come giocare</a><a href="#scarica">Scarica</a><a href="#comandi">Comandi</a><a href="#bug">Problemi e bug</a><a href="#avvertenze">Avvertenze</a></div></nav>
 
 <header class="hero"><div class="w"><div>
 <h1><img src="img/titolo.svg" alt="Terni Violenta" width="490" height="188"></h1>
 <p>Due notti fa hai rubato tre cornetti. I quarantamila euro spariti dalla cassaforte, però, non li hai presi tu. Vallo a spiegare a mezza Terni.</p>
-<a class="bt" href="gioca.html">Gioca online</a><a class="bt v" href="#modi">Tutti i modi per giocare</a>
+<a class="gioca" href="gioca.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5L21 12L5 21.5Z"/></svg><span>Gioca online<small>Gratis e subito, dal telefono o dal computer</small></span></a>
+<a class="altri" href="#modi">Hai un C64 o un emulatore? Ecco gli altri modi</a>
 <div class="eta"><b>18+</b><span>Vietato ai minori di 18 anni. Gioco ironico e di fantasia: violenza a fumetti e parolacce.</span></div>
 </div><img class="cop" src="img/copertina.jpg" alt="La copertina: Loris in giacca bianca al centro, attorno i personaggi e i luoghi di Terni" width="1062" height="1500"></div>
 <svg class="sky" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q180 70 380 130T760 110T1130 130T1600 90V260H0Z" fill="#8c3f6d"/><path d="M0 190Q240 120 520 175T1040 160T1600 150V260H0Z" fill="#5c2a63"/>
@@ -99,7 +102,7 @@ kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;color
 <div><h3>Che cosa serve</h3><ul class="l"><li><b>Il file</b> <code>Terni-Violenta.crt</code>: è lo stesso per C64 vero, C64 Ultimate ed emulatore.</li><li><b>Qualcosa che legga le cartucce EasyFlash</b> da 1 MB (tipo CRT 32).</li><li><b>Un C64 PAL</b>, cioè europeo. I C64 NTSC americani non sono supportati.</li><li><b>Un joystick in porta 2</b>, più la tastiera. Si gioca anche con la sola tastiera.</li></ul></div></div></section>
 
 <section class="b mac"><div class="w"><h2>Come si avvia, passo per passo</h2>
-<div class="nota"><p><b>A che punto sono le prove.</b> Il gioco è stato provato a fondo con l'emulatore VICE, non ancora su un C64 vero né su un C64 Ultimate. La versione nel browser è lo stesso file dentro lo stesso emulatore. Se lo provi lì, <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">raccontaci com'è andata</a>.</p></div>
+<div class="nota"><p><b>A che punto sono le prove.</b> Il gioco è stato provato a fondo con l'emulatore VICE e gira su un C64 Ultimate, dove le prove continuano. Su un C64 originale non è ancora stato provato. La versione nel browser è lo stesso file dentro lo stesso emulatore. Se lo provi lì, <a href="https://github.com/terniviolenta/terniviolenta.github.io/issues">raccontaci com'è andata</a>.</p></div>
 <div class="passi">
 <article id="browser"><div><h3>Nel browser</h3><p>La via più veloce, su qualsiasi dispositivo recente.</p><a class="bt" href="gioca.html">Gioca online</a></div><ol><li>Apri <a href="gioca.html">la pagina di gioco</a>, conferma di essere maggiorenne e premi <b>Gioca</b>.</li><li>Sul computer usa la tastiera o collega un controller.</li><li>Su telefono e tablet usa la leva e i pulsanti sullo schermo: ci sono tutti i tasti. In orizzontale si vede meglio.</li><li>Per smettere e riprendere usa la password del gioco, oppure <b>Salva qui</b>.</li></ol></article>
 <article id="vero"><div><h3>Su un C64 vero</h3><p>Un file .crt non si carica con LOAD da cassetta o dischetto: serve una cartuccia moderna che lo legga.</p><p><b>Inserisci e togli le cartucce sempre a computer spento.</b></p></div><div>
@@ -116,7 +119,7 @@ kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;color
 <div class="tab"><table><thead><tr><th>Azione</th><th>Tasto</th><th>In auto</th><th>A piedi</th></tr></thead><tbody>
 <tr><td>Su, giù</td><td><kbd>W</kbd> <kbd>S</kbd></td><td data-l="In auto">gas, freno e retromarcia</td><td data-l="A piedi">cammina</td></tr>
 <tr><td>Sinistra, destra</td><td><kbd>A</kbd> <kbd>D</kbd></td><td data-l="In auto">sterza</td><td data-l="A piedi">cammina</td></tr>
-<tr><td>Fuoco</td><td><kbd>RETURN</kbd></td><td data-l="In auto">spara; clacson se disarmato</td><td data-l="A piedi">pugno, calcio, sparo</td></tr>
+<tr><td>Fuoco</td><td><kbd>RETURN</kbd>; online anche <kbd>Z</kbd></td><td data-l="In auto">spara; clacson se disarmato</td><td data-l="A piedi">pugno, calcio, sparo</td></tr>
 <tr><td>Freno a mano</td><td>fuoco + lato</td><td data-l="In auto">derapa</td><td></td></tr>
 <tr><td>Sali, scendi</td><td><kbd>Spazio</kbd></td><td data-l="In auto">scende</td><td data-l="A piedi">ruba l'auto vicina</td></tr>
 <tr><td>Cambia arma</td><td><kbd>Q</kbd></td><td data-l="In auto">pugni, pistola, mitra; bombe e bazooka solo a piedi</td><td data-l="A piedi">uguale</td></tr>
@@ -127,7 +130,7 @@ kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;color
 <p><b>Per salvare</b> metti in pausa, premi <kbd>F5</kbd> e annota i 14 caratteri della password. Per riprendere, scegli PASSWORD dal menu. La stessa password vale nel browser, sull'emulatore e sul C64 vero.</p></div></section>
 
 <section class="b" id="bug"><div class="w due"><div><h2>Se qualcosa non va</h2><ul class="l"><li><b>Schermo nero:</b> la cartuccia o l'emulatore potrebbe non riconoscere il tipo EasyFlash da 1 MB. Aggiorna il firmware e disattiva le espansioni di memoria (REU).</li><li><b>Immagine disturbata o gioco instabile:</b> controlla che la macchina sia in modalità PAL.</li><li><b>Il joystick non risponde:</b> spostalo nella porta 2.</li><li><b>Spazio non fa salire in auto:</b> nell'emulatore è assegnato al fuoco, cambia quel tasto.</li></ul></div>
-<div><h3>Hai trovato un bug?</h3><p>È un lavoro amatoriale e può averne. Ogni consiglio e ogni segnalazione è ben accetto: scrivi che macchina usi, che cosa stavi facendo e, se puoi, la password e una foto dello schermo. Se non hai un account GitHub, scrivi a <a href="mailto:terniviolenta@gmail.com">terniviolenta@gmail.com</a>.</p><a class="bt" href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un bug</a></div></div></section>
+<div><h3>Hai trovato un bug o un errore?</h3><p>È un lavoro amatoriale e può averne. Ogni consiglio e ogni segnalazione è ben accetto: scrivi che macchina usi, che cosa stavi facendo e, se puoi, la password e una foto dello schermo. Se non hai un account GitHub, scrivi a <a href="mailto:terniviolenta@gmail.com">terniviolenta@gmail.com</a>.</p><p><b>Parli ternano?</b> Aiutaci a correggere il dialetto. Se una battuta suona sbagliata, o peggio romana, mandaci la frase com'è nel gioco e come la diresti tu.</p><a class="bt" href="https://github.com/terniviolenta/terniviolenta.github.io/issues">Segnala un bug</a></div></div></section>
 </main>
 <script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('video');v.removeAttribute('autoplay');v.pause();v.controls=true}</script>
 

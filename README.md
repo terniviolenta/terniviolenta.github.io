@@ -50,7 +50,7 @@ La versione aggiornata per PC è in progetto e cambierà soltanto la grafica: st
 
 I C64 **NTSC** (americani) non sono supportati.
 
-> **A che punto sono le prove.** Il gioco è stato provato a fondo con l'emulatore VICE. Non è ancora stato collaudato su un C64 vero né su un C64 Ultimate: se lo provi, raccontaci com'è andata nelle [Issues](https://github.com/terniviolenta/terniviolenta.github.io/issues).
+> **A che punto sono le prove.** Il gioco è stato provato a fondo con l'emulatore VICE e gira su un C64 Ultimate, dove le prove continuano. Su un C64 originale non è ancora stato provato: se lo fai, raccontaci com'è andata nelle [Issues](https://github.com/terniviolenta/terniviolenta.github.io/issues).
 
 ## Nel browser
 
@@ -151,7 +151,7 @@ Leggono i file `.crt`, ma qui il gioco **non è stato ancora provato**.
 | Azione | Tastiera | Controller | Telefono |
 |---|---|---|---|
 | Muoversi | anche le frecce | croce o levetta | la leva |
-| Fuoco | Invio o Maiusc | A | Fuoco |
+| Fuoco | Z, Invio o Maiusc | A | Fuoco |
 | Sali, arma, clacson | Spazio, Q, H | B, X, Y | pulsanti omonimi |
 | Mappa, pausa | M, P | Select, Start | pulsanti omonimi |
 | F1, F5, F7 | F1, F5, F7 | L1, L2, R2 | Musica, Password, Menu |
@@ -168,7 +168,7 @@ Ogni tasto si può cambiare dal menu. **Per salvare**, metti in pausa, premi F5 
 | Il joystick non risponde | Spostalo nella porta 2. |
 | Spazio non fa salire in auto | Nell'emulatore Spazio è assegnato al fuoco: cambia quel tasto. |
 
-È un lavoro amatoriale e può avere dei bug. **Consigli e segnalazioni sono benvenuti** nelle [Issues](https://github.com/terniviolenta/terniviolenta.github.io/issues): scrivi che macchina usi, che cosa stavi facendo e, se puoi, la password e una foto dello schermo. Per scriverci in privato: [terniviolenta@gmail.com](mailto:terniviolenta@gmail.com).
+È un lavoro amatoriale e può avere dei bug. **Consigli e segnalazioni sono benvenuti** nelle [Issues](https://github.com/terniviolenta/terniviolenta.github.io/issues): scrivi che macchina usi, che cosa stavi facendo e, se puoi, la password e una foto dello schermo. **Correzioni al dialetto ternano comprese**: se una battuta suona sbagliata, mandaci la frase com'è nel gioco e come la diresti tu. Per scriverci in privato: [terniviolenta@gmail.com](mailto:terniviolenta@gmail.com).
 
 ## Avvertenze e crediti
 
