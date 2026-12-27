@@ -1,0 +1,25 @@
+L'EMULATORE DI TERNI VIOLENTA ONLINE
+
+Questa cartella contiene programmi liberi scritti da altri. Il gioco (Terni-Violenta.crt) è un'opera separata:
+l'emulatore lo legge come leggerebbe qualunque altra cartuccia.
+
+EmulatorJS 4.2.3
+  Licenza   GNU General Public License versione 3 (file LICENSE)
+  Sorgenti  https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3
+  File      loader.js, emulator.min.js, emulator.min.css, localization/, compression/
+
+Nucleo vice_x64sc 4.2.3: VICE, l'emulatore del Commodore 64, nella versione libretro, unito a RetroArch
+  Licenza   VICE: GNU General Public License versione 2 o successiva (file LICENZA-VICE.txt)
+            RetroArch: GNU General Public License versione 3
+  Sorgenti  https://github.com/EmulatorJS/vice-libretro
+            https://github.com/EmulatorJS/RetroArch
+            https://github.com/EmulatorJS/build  (gli script di compilazione)
+            https://vice-emu.sourceforge.io
+  File      cores/vice_x64sc-wasm.data, cores/vice_x64sc-legacy-wasm.data (archivi 7z, non modificati)
+
+Modifiche a EmulatorJS fatte per questo sito
+  - i file sorgente, leggibili e non compressi, sono uniti in emulator.min.js
+  - tolti il controllo degli aggiornamenti, lo scaricamento di riserva da cdn.emulatorjs.org e il server per il gioco in rete
+  - non inclusi i lettori di archivi ZIP e RAR, che qui non servono
+
+I comandi del gioco sono in ../js/gioca.js. Questi programmi sono distribuiti SENZA ALCUNA GARANZIA.
