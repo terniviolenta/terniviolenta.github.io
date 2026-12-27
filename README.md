@@ -159,6 +159,12 @@ Leggono i file `.crt`, ma qui il gioco **non è stato ancora provato**.
 
 Ogni tasto si può cambiare dal menu. **Per salvare**, metti in pausa, premi F5 e annota i 14 caratteri della password: le reinserisci dal menu alla voce PASSWORD.
 
+## I passanti parlano
+
+Ogni tanto, in ternano: se li urti, se gli sfrecci accanto o se resti impalato davanti a loro. La battuta esce nella riga gialla in basso e se ne va da sola; con la polizia addosso o il tempo che scorre stanno zitti. Se un detto è scritto male, segnalalo come gli altri errori di dialetto.
+
+![Un passante risponde in ternano](img/passanti.png)
+
 ## Dove finisce la mappa
 
 La mappa ha dei limiti, ed è normale arrivarci. La città è un rettangolo di circa 2 km per 1,3, con altri due quartieri a parte.
