@@ -61,10 +61,11 @@ const leva=$('#leva'),pomo=$('#pomo');let dito=null;
 function versi(x,y,z,da){const d=Math.hypot(x,y),v=[false,false,false,false];if(d>z){const a=Math.atan2(y,x)/Math.PI*4;   // ottavi di giro
     const o=(Math.round(a)+8)%8;v[3]=o===0||o===1||o===7;v[1]=o>=1&&o<=3;v[2]=o>=3&&o<=5;v[0]=o>=5}
   DIR.forEach((c,i)=>v[i]?premi(c,da):lascia(c,da))}
-const muovi=e=>{const r=leva.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y)/.6);versi(x,y,.22,'leva');pomo.style.transform=`translate(${x/m*110}%,${y/m*110}%)`};
+const frecce=[...leva.querySelectorAll('path')],freccia=(x,y)=>{const n=Math.hypot(x,y)<.22?-1:Math.round(Math.atan2(x,-y)/Math.PI*4+8)%8;frecce.forEach((p,i)=>p.classList.toggle('si',i===n))};
+const muovi=e=>{const r=leva.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.max(1,Math.hypot(x,y)/.6);versi(x,y,.22,'leva');freccia(x,y);pomo.style.transform=`translate(${x/m*110}%,${y/m*110}%)`};
 leva.addEventListener('pointerdown',e=>{e.preventDefault();if(dito!==null)return;dito=e.pointerId;try{leva.setPointerCapture(dito)}catch(_){}muovi(e)});
 leva.addEventListener('pointermove',e=>{if(e.pointerId===dito)muovi(e)});
-for(const n of['pointerup','pointercancel','lostpointercapture'])leva.addEventListener(n,e=>{if(e.pointerId!==dito)return;dito=null;versi(0,0,1,'leva');pomo.style.transform=''});
+for(const n of['pointerup','pointercancel','lostpointercapture'])leva.addEventListener(n,e=>{if(e.pointerId!==dito)return;dito=null;versi(0,0,1,'leva');freccia(0,0);pomo.style.transform=''});
 leva.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* --- controller --- */

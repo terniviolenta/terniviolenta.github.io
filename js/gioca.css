@@ -13,7 +13,7 @@ kbd{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#2b2140;borde
 .bt{background:var(--rosso);box-shadow:0 5px 0 #6d0d18;font-size:22px;padding:10px 38px;min-height:56px}
 #avviso{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);margin:0;background:var(--oro);color:#1c1626;font-weight:600;font-size:15px;padding:8px 16px;border-radius:6px;z-index:4;width:max-content;max-width:92%}
 .leva{display:none;position:relative;width:min(100%,190px);aspect-ratio:1;border-radius:50%;background:#241340;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.leva i{position:absolute;inset:0;background:#8b6bc0;clip-path:polygon(50% 4%,57% 14%,43% 14%,50% 4%,96% 50%,86% 43%,86% 57%,96% 50%,50% 96%,57% 86%,43% 86%,50% 96%,4% 50%,14% 43%,14% 57%,4% 50%)}
+.leva svg{position:absolute;inset:0;width:100%;height:100%;fill:#a98be0;pointer-events:none}.leva path.si{fill:#ffd23f}
 .leva b{position:absolute;width:42%;height:42%;left:29%;top:29%;border-radius:50%;background:#111;border:6px solid var(--rosso);pointer-events:none}
 .azioni,.tasti,.servizio{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.azioni .fuoco{background:var(--rosso);box-shadow:0 4px 0 #6d0d18}.servizio button{background:var(--verde);box-shadow:0 4px 0 #0a3e1f;min-height:42px;touch-action:manipulation}
 .tastiera{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:min(100%,560px)}.tastiera button{padding:0;min-height:42px}.tastiera .l{grid-column:span 2;font-size:13px}
