@@ -126,7 +126,12 @@ function controller(){
 const db=()=>new Promise((s,n)=>{const r=indexedDB.open('terniviolenta',1);r.onupgradeneeded=()=>r.result.createObjectStore('partite');r.onsuccess=()=>s(r.result);r.onerror=()=>n(r.error)});
 const op=async(m,f)=>{const d=await db();return new Promise((s,n)=>{const r=f(d.transaction('partite',m).objectStore('partite'));r.onsuccess=()=>{s(r.result);d.close()};r.onerror=()=>n(r.error)})};
 $('#bsalva').onclick=async()=>{if(!gm)return;try{sospendi();const s=gm.getState();await op('readwrite',o=>o.put({v:VERSIONE,s:new Uint8Array(s)},'rapida'));$('#bcarica').disabled=false;avviso('Partita salvata in questo browser')}catch(e){console.error(e);avviso('Non riesco a salvare: usa la password del gioco')}};
-$('#bcarica').onclick=async()=>{if(!gm)return;try{const p=await op('readonly',o=>o.get('rapida'));if(!p)return avviso('Non c\'è ancora nessuna partita salvata');if(p.v!==VERSIONE)return avviso('Il gioco è stato aggiornato: riparti con la password');sospendi();gm.loadState(p.s);avviso('Si riparte da dove avevi salvato')}catch(e){console.error(e);avviso('Non riesco a riprendere la partita')}};
+/* Una partita salvata col suono leggero non entra in un emulatore col suono pieno: si carica a meta', la mappa diventa lettere e il gioco si ferma.
+   Il motore del suono si riconosce dal salvataggio stesso (il pezzo SIDEXTENDED e' piu' lungo), cosi' valgono anche le partite gia' salvate */
+const doveSta=(s,t,da=0)=>{const b=[...t].map(c=>c.charCodeAt(0));for(let i=s.indexOf(b[0],da);i>=0;i=s.indexOf(b[0],i+1))if(b.every((c,k)=>s[i+k]===c))return i;return -1};
+const leggero=s=>{const a=doveSta(s,'SIDEXTENDED');return a>=0&&doveSta(s,'DRIVE8',a)-a>300};
+const alleggerisci=()=>{gm.setVariable('vice_sid_engine','FastSID');gm.setVariable('vice_resid_sampling','fast');window.LEGGERO=true};
+$('#bcarica').onclick=async()=>{if(!gm)return;try{const p=await op('readonly',o=>o.get('rapida'));if(!p)return avviso('Non c\'è ancora nessuna partita salvata');if(p.v!==VERSIONE)return avviso('Il gioco è stato aggiornato: riparti con la password');sospendi();if(leggero(p.s)&&!window.LEGGERO){alleggerisci();const f=gm.getFrameNum();for(let i=0;i<60&&gm.getFrameNum()<f+10;i++)await attendi(50)}gm.loadState(p.s);avviso('Si riparte da dove avevi salvato')}catch(e){console.error(e);avviso('Non riesco a riprendere la partita')}};
 $('#briavvia').onclick=()=>{if(gm&&confirm('Ricominciare dall\'inizio? Quello che non hai salvato va perso.')){sospendi();gm.restart()}};
 $('#baudio').onclick=()=>{muto=!muto;if(gm)EJS_emulator.setVolume(muto?0:.8);$('#baudio').textContent=muto?'Audio: no':'Audio: sì'};
 /* --- schermo intero: quello vero dove il browser lo concede, altrimenti la pagina ingrandita (iPhone) --- */
@@ -164,7 +169,7 @@ async function partito(){
   $('#avvio').hidden=true;spento(false);if(muto)EJS_emulator.setVolume(0);controller();sempre();misura();
   // se il dispositivo non regge i 50 quadri al secondo, si alleggerisce il suono
   await attendi(4000);let lente=0;
-  for(;;){if(!document.hidden){const a=gm.getFrameNum(),t0=performance.now();await attendi(3000);const q=(gm.getFrameNum()-a)/(performance.now()-t0)*1000;window.QUADRI=q;
-      if(!document.hidden&&q<46&&++lente===2){gm.setVariable('vice_sid_engine','FastSID');gm.setVariable('vice_resid_sampling','fast');window.LEGGERO=true;return}if(q>=46)lente=0}else await attendi(1000)}
+  while(!window.LEGGERO){if(!document.hidden){const a=gm.getFrameNum(),t0=performance.now();await attendi(3000);const q=(gm.getFrameNum()-a)/(performance.now()-t0)*1000;window.QUADRI=q;
+      if(!document.hidden&&q<46&&++lente===2){alleggerisci();return}if(q>=46)lente=0}else await attendi(1000)}
 }
 })();
